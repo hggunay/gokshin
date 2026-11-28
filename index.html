@@ -1,0 +1,221 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gökşin · Kelime Pasaportu</title>
+<meta name="description" content="Gökşin adının yolculuğu: Orhun Yazıtları'ndan Marco Polo'ya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kapak:#14213d; --kapak2:#0d1730; --altin:#c9a24a;
+  --kagit:#f4ecd8; --kagit2:#ebe0c4; --murekkep:#2b2a33; --soluk:#6e6656;
+  --mavi:#3d6fa6; --kirmizi:#a33a32; --yesil:#4c7a55; --mor:#6b4c8a;
+}
+*{box-sizing:border-box}
+html{background:var(--kapak2)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,var(--kapak) 0%,var(--kapak2) 70%);
+  color:var(--murekkep);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.55;padding:20px 16px 40px}
+.dil{position:fixed;top:12px;right:12px;z-index:5;display:flex;border:1px solid var(--altin);border-radius:999px;overflow:hidden;background:var(--kapak2)}
+.dil button{background:none;border:0;color:var(--altin);font:600 14px 'Special Elite',monospace;padding:6px 12px;cursor:pointer;letter-spacing:.08em}
+.dil button.secili{background:var(--altin);color:var(--kapak2)}
+.kapak{max-width:620px;margin:28px auto 22px;text-align:center;color:var(--altin)}
+.kapak .ust{font:14px 'Special Elite',monospace;letter-spacing:.35em;opacity:.85}
+.kapak h1{font-size:clamp(46px,12vw,74px);margin:6px 0 0;letter-spacing:.04em;font-weight:700}
+.kapak .alt{font-style:italic;font-size:20px;opacity:.9}
+.amblem{width:74px;height:74px;margin:14px auto 4px;border:2px solid var(--altin);border-radius:50%;display:grid;place-items:center;font-size:34px}
+.sayfa{max-width:620px;margin:0 auto 22px;background:linear-gradient(var(--kagit),var(--kagit2));border-radius:6px;
+  padding:26px 22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.sayfa::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,rgba(120,100,60,.035) 0 2px,transparent 2px 9px)}
+.etiket{font:13px 'Special Elite',monospace;letter-spacing:.2em;color:var(--soluk);text-transform:uppercase}
+h2{margin:2px 0 12px;font-size:28px}
+.kimlik{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:18px}
+.kimlik dt{font:13px 'Special Elite',monospace;color:var(--soluk);letter-spacing:.1em;padding-top:4px}
+.kimlik dd{margin:0}
+.anlam{margin-top:14px;padding:12px 14px;border-left:3px solid var(--mavi);background:rgba(61,111,166,.08);font-size:20px}
+svg{width:100%;height:auto;display:block}
+.durak{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:start;padding:16px 0;border-top:1px dashed rgba(43,42,51,.25)}
+.durak:first-of-type{border-top:0}
+.damga{width:82px;height:82px;border:3px double currentColor;border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;font:11px/1.15 'Special Elite',monospace;letter-spacing:.04em;
+  transform:rotate(var(--r,-8deg));opacity:.85;padding:4px}
+.damga b{font-size:18px;display:block;margin:2px 0}
+.damga.kare{border-radius:8px}
+.durak h3{margin:0 0 4px;font-size:21px}
+.durak p{margin:0}
+.yer{font:13px 'Special Elite',monospace;color:var(--soluk);letter-spacing:.06em}
+.ek{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:24px;margin:10px 0 6px}
+.ek span{padding:4px 12px;border:1px solid rgba(43,42,51,.3);border-radius:6px;background:rgba(255,255,255,.35)}
+.istat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:8px}
+.istat div{padding:10px 4px;border:1px solid rgba(43,42,51,.2);border-radius:6px;background:rgba(255,255,255,.3)}
+.istat b{display:block;font-size:26px;color:var(--mavi)}
+.istat small{font:12px 'Special Elite',monospace;color:var(--soluk)}
+.kaynak{font-size:15px;color:var(--soluk)}
+.kaynak a{color:var(--mavi)}
+footer{max-width:620px;margin:0 auto;text-align:center;color:var(--altin);opacity:.7;font:13px 'Special Elite',monospace;letter-spacing:.12em}
+[data-en]{display:none}
+html[lang=en] [data-tr]{display:none}
+html[lang=en] [data-en]{display:revert}
+@media (max-width:420px){.durak{grid-template-columns:70px 1fr}.damga{width:68px;height:68px;font-size:9.5px}.damga b{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="dil" role="group" aria-label="Dil / Language">
+  <button data-l="tr" class="secili">TR</button><button data-l="en">EN</button>
+</div>
+
+<header class="kapak">
+  <div class="ust"><span data-tr>KELİME PASAPORTU</span><span data-en>WORD PASSPORT</span></div>
+  <div class="amblem">🕊️</div>
+  <h1>GÖKŞİN</h1>
+  <div class="alt"><span data-tr>bir ismin 1300 yıllık yolculuğu</span><span data-en>a name's 1300-year journey</span></div>
+</header>
+
+<section class="sayfa">
+  <div class="etiket"><span data-tr>Kimlik sayfası</span><span data-en>Identity page</span></div>
+  <h2>Gökşin</h2>
+  <dl class="kimlik">
+    <dt><span data-tr>KÖKEN</span><span data-en>ORIGIN</span></dt>
+    <dd><span data-tr>Moğolca ve Türkçe</span><span data-en>Mongolic and Turkic</span></dd>
+    <dt><span data-tr>ATA</span><span data-en>ANCESTOR</span></dt>
+    <dd><i>Kökeçin</i> <span data-tr>(Moğol prensesi, 13. yy)</span><span data-en>(Mongol princess, 13th c.)</span></dd>
+    <dt><span data-tr>KÖK</span><span data-en>ROOT</span></dt>
+    <dd><i>kök / gök</i> — <span data-tr>mavi, gökyüzü</span><span data-en>blue, sky</span></dd>
+  </dl>
+  <div class="anlam">
+    <span data-tr>Anlamı: <b>alaca mavi, soluk mavi</b> · ya da <b>güvercin</b></span>
+    <span data-en>Meaning: <b>dappled blue, pale blue</b> · or <b>dove</b></span>
+  </div>
+</section>
+
+<section class="sayfa">
+  <div class="etiket"><span data-tr>Güzergâh</span><span data-en>Route</span></div>
+  <svg viewBox="0 0 600 300" role="img" aria-label="Orhun, Pekin, Hürmüz, Tebriz, Venedik ve Anadolu arasında çizilmiş yolculuk">
+    <defs><marker id="ok" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a33a32"/></marker></defs>
+    <rect x="0" y="0" width="600" height="300" fill="none"/>
+    <g fill="none" stroke-width="2.2" stroke-linecap="round">
+      <path d="M492 70 Q520 95 525 120" stroke="#3d6fa6" stroke-dasharray="2 7" marker-end="url(#ok)"/>
+      <path d="M525 122 Q560 180 520 225 Q420 285 330 255 Q290 240 280 205" stroke="#a33a32" stroke-dasharray="9 6" marker-end="url(#ok)"/>
+      <path d="M278 200 Q270 160 258 135" stroke="#a33a32" stroke-dasharray="9 6" marker-end="url(#ok)"/>
+      <path d="M255 132 Q170 70 70 105" stroke="#6b4c8a" stroke-dasharray="2 7" marker-end="url(#ok)"/>
+      <path d="M492 70 Q330 40 200 135" stroke="#4c7a55" stroke-dasharray="1 6" opacity=".7" marker-end="url(#ok)"/>
+    </g>
+    <g font-family="Special Elite,monospace" font-size="13" fill="#2b2a33">
+      <circle cx="492" cy="68" r="6" fill="#3d6fa6"/><text x="440" y="52" data-tr>Orhun</text><text x="440" y="52" data-en>Orkhon</text>
+      <circle cx="526" cy="122" r="6" fill="#a33a32"/><text x="538" y="126" data-tr>Pekin</text><text x="538" y="126" data-en>Beijing</text>
+      <circle cx="280" cy="205" r="6" fill="#a33a32"/><text x="296" y="212" data-tr>Hürmüz</text><text x="296" y="212" data-en>Hormuz</text>
+      <circle cx="256" cy="132" r="6" fill="#a33a32"/><text x="266" y="128" data-tr>Tebriz</text><text x="266" y="128" data-en>Tabriz</text>
+      <circle cx="68" cy="106" r="6" fill="#6b4c8a"/><text x="30" y="132" data-tr>Venedik</text><text x="30" y="132" data-en>Venice</text>
+      <circle cx="198" cy="138" r="6" fill="#4c7a55"/><text x="150" y="166" data-tr>Anadolu</text><text x="150" y="166" data-en>Anatolia</text>
+    </g>
+    <text x="400" y="290" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="#6e6656"><tspan data-tr>~1291–1293 · deniz yolu</tspan><tspan data-en>~1291–1293 · by sea</tspan></text>
+  </svg>
+</section>
+
+<section class="sayfa">
+  <div class="etiket"><span data-tr>Vizeler ve damgalar</span><span data-en>Visas and stamps</span></div>
+
+  <div class="durak">
+    <div class="damga" style="color:var(--mavi);--r:-10deg"><span>ORHUN</span><b>VIII</b><span data-tr>yüzyıl</span><span data-en>century</span></div>
+    <div>
+      <div class="yer"><span data-tr>Moğolistan · Orhun Yazıtları</span><span data-en>Mongolia · Orkhon inscriptions</span></div>
+      <h3><span data-tr>Taşa kazınan mavi</span><span data-en>Blue carved in stone</span></h3>
+      <p data-tr>Kelime ilk kez taşta görünür: <i>“Üze kök teñri…”</i>, yani “üstte mavi gök”. <b>Kök</b> hem mavi hem gökyüzü demektir.</p>
+      <p data-en>The word first appears in stone: <i>“Üze kök teñri…”</i>, “the blue sky above”. <b>Kök</b> means both blue and sky.</p>
+    </div>
+  </div>
+
+  <div class="durak">
+    <div class="damga kare" style="color:var(--mor);--r:7deg"><span data-tr>BOZKIR</span><span data-en>STEPPE</span><b>köke</b><span>+ çin</span></div>
+    <div>
+      <div class="yer"><span data-tr>Moğol bozkırı</span><span data-en>Mongol steppe</span></div>
+      <h3><span data-tr>Mavi, biraz yumuşatılmış</span><span data-en>Blue, gently softened</span></h3>
+      <p data-tr>Moğolcada aynı renk <b>köke</b>dir. Sonuna küçük bir ek gelince <b>Kökeçin</b> olur: “alaca mavi, soluk mavi”. Bir anlamı da “güvercin”dir.</p>
+      <p data-en>In Mongolic the same colour is <b>köke</b>. With a small suffix it becomes <b>Kökechin</b>: “dappled blue, pale blue”. It can also mean “dove”.</p>
+    </div>
+  </div>
+
+  <div class="durak">
+    <div class="damga" style="color:var(--kirmizi);--r:-4deg"><span data-tr>ÇIKIŞ</span><span data-en>EXIT</span><b>1291</b><span data-tr>Çin</span><span data-en>China</span></div>
+    <div>
+      <div class="yer"><span data-tr>Çin · Kubilay Han'ın sarayı</span><span data-en>China · court of Kublai Khan</span></div>
+      <h3><span data-tr>Bir prenses yola çıkar</span><span data-en>A princess sets out</span></h3>
+      <p data-tr><b>Kökeçin</b> adında genç bir Moğol prensesi, İran'daki İlhanlı hükümdarına gelin gönderilir. Kara yolu savaş yüzünden kapalıdır, bu yüzden denizden gidilir. Yol arkadaşlarından biri <b>Marco Polo</b>'dur.</p>
+      <p data-en>A young Mongol princess named <b>Kökechin</b> is sent as a bride to the Ilkhanate ruler in Persia. The land route is closed by war, so they go by sea. One of her escorts is <b>Marco Polo</b>.</p>
+    </div>
+  </div>
+
+  <div class="durak">
+    <div class="damga" style="color:var(--kirmizi);--r:9deg"><span data-tr>GİRİŞ</span><span data-en>ENTRY</span><b>1293</b><span data-tr>İran</span><span data-en>Persia</span></div>
+    <div>
+      <div class="yer"><span data-tr>Hürmüz · İran</span><span data-en>Hormuz · Persia</span></div>
+      <h3><span data-tr>Uzun bir deniz yolculuğu</span><span data-en>A long sea voyage</span></h3>
+      <p data-tr>Yolculuk yaklaşık iki yıl sürer. Prenses vardığında nişanlısı ölmüştür. Sonunda <b>Gazan Han</b>'la evlenir ve İlhanlı sarayına kraliçe olur.</p>
+      <p data-en>The voyage takes about two years. By the time she arrives, her intended groom has died. She marries <b>Ghazan Khan</b> instead and becomes a queen of the Ilkhanate.</p>
+    </div>
+  </div>
+
+  <div class="durak">
+    <div class="damga kare" style="color:var(--mor);--r:-7deg"><span>VENEZIA</span><b>Cocacin</b><span data-tr>kitapta</span><span data-en>in print</span></div>
+    <div>
+      <div class="yer"><span data-tr>Venedik · Marco Polo'nun kitabı</span><span data-en>Venice · Marco Polo's book</span></div>
+      <h3><span data-tr>Adı Avrupa'ya ulaşır</span><span data-en>The name reaches Europe</span></h3>
+      <p data-tr>Marco Polo bu yolculuğu Seyahatname'sine yazar. Prensesin adını <b>Cocacin</b> diye geçirir. İsim böylece Avrupa'da da okunur olur.</p>
+      <p data-en>Marco Polo records the voyage in his Travels, spelling her name <b>Cocacin</b>. So the name is read in Europe too.</p>
+    </div>
+  </div>
+
+  <div class="durak">
+    <div class="damga" style="color:var(--yesil);--r:5deg"><span data-tr>ANADOLU</span><span data-en>ANATOLIA</span><b>gök</b><span data-tr>yeni ad</span><span data-en>new name</span></div>
+    <div>
+      <div class="yer"><span data-tr>Türkiye · 20. yüzyıl</span><span data-en>Turkey · 20th century</span></div>
+      <h3><span data-tr>Eve dönüş</span><span data-en>Homecoming</span></h3>
+      <p data-tr>Anadolu'da k'ler yumuşamış, <b>kök</b> çoktan <b>gök</b> olmuştur. Prensesin adı da “yeni Türk adı” olarak geri döner: <b>Gökşin</b>. 1930'larda tek tük görülür, 1970'lerden sonra çoğalır.</p>
+      <p data-en>In Anatolia the k has long softened, so <b>kök</b> has become <b>gök</b>. The princess's name returns as a “new Turkish name”: <b>Gökşin</b>. It appears rarely in the 1930s and grows after the 1970s.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sayfa">
+  <div class="etiket"><span data-tr>Gümrük notu</span><span data-en>Customs note</span></div>
+  <h2><span data-tr>“-şin” nereden geliyor?</span><span data-en>Where does “-şin” come from?</span></h2>
+  <p data-tr>Sözlükçüler eki Türkçedeki <b>sarışın</b> kelimesine benzetir. Rengi biraz yumuşatır, “-ımsı” gibi:</p>
+  <p data-en>Etymologists compare the ending to Turkish <b>sarışın</b> (“blonde”, from <i>sarı</i>, yellow). It softens a colour, like English “-ish”:</p>
+  <div class="ek"><span>sarı → sarışın</span><span>gök → gökşin</span></div>
+  <p data-tr style="text-align:center"><i>sarımsı · mavimsi</i></p>
+  <p data-en style="text-align:center"><i>yellowish · bluish</i></p>
+</section>
+
+<section class="sayfa">
+  <div class="etiket"><span data-tr>Nüfus kayıtları</span><span data-en>Census records</span></div>
+  <div class="istat">
+    <div><b>638</b><small data-tr>kadın</small><small data-en>women</small></div>
+    <div><b>246</b><small data-tr>erkek</small><small data-en>men</small></div>
+    <div><b data-tr>2.815.</b><b data-en>2,815th</b><small data-tr>en sık isim</small><small data-en>most common</small></div>
+  </div>
+  <p class="kaynak" style="margin-top:16px">
+    <span data-tr>Kaynaklar:</span><span data-en>Sources:</span>
+    <a href="https://www.nisanyanadlar.com/isim/G%C3%B6k%C5%9Fin" rel="noopener">Nişanyan Adlar</a>,
+    <a href="https://en.wiktionary.org/wiki/g%C3%B6k" rel="noopener">Wiktionary</a>,
+    <span data-tr>Marco Polo, Seyahatname.</span><span data-en>Marco Polo, The Travels.</span>
+  </p>
+</section>
+
+<footer>🕊️ <span data-tr>ev yapımı kelime pasaportu</span><span data-en>a home-made word passport</span></footer>
+
+<script>
+(function(){
+  const kok=document.documentElement, dugmeler=document.querySelectorAll('.dil button');
+  function sec(l){kok.lang=l;dugmeler.forEach(b=>b.classList.toggle('secili',b.dataset.l===l));
+    document.title=l==='en'?'Gökşin · Word Passport':'Gökşin · Kelime Pasaportu';
+    try{localStorage.setItem('dil',l)}catch(e){}}
+  dugmeler.forEach(b=>b.onclick=()=>sec(b.dataset.l));
+  let l=null;try{l=localStorage.getItem('dil')}catch(e){}
+  if(!l&&!/^tr/i.test(navigator.language||''))l='en';
+  sec(l||'tr');
+})();
+</script>
+</body>
+</html>
